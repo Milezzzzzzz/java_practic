@@ -4,38 +4,44 @@ import java.util.Scanner;
 
 public class num7 {
 
-    public static class ThrowsDemo {
+    public void getKey() {
+        Scanner myScanner = new Scanner(System.in);
 
-        public void getKey() throws Exception {
-            Scanner myScanner = new Scanner(System.in);
-            System.out.print("Enter a key: ");
-            String key = myScanner.next();
+        try {
+            System.out.print("Введите ключ: ");
+            String key = myScanner.nextLine();
+
             printDetails(key);
-        }
 
-        public void printDetails(String key) {
-            try {
-                String message = getDetails(key);
-                System.out.println(message);
-            } catch (Exception e) {
-                throw e; // здесь была ошибка компиляции, пока не добавили throws
-            }
-        }
-
-        private String getDetails(String key) throws Exception {
-            if (key.equals("")) {
-                throw new Exception("Key set to empty string");
-            }
-            return "data for " + key;
+        } catch (Exception e) {
+            System.out.println("Ошибка: " + e.getMessage());
         }
     }
 
-    public static void main(String[] args) {
-        ThrowsDemo demo = new ThrowsDemo();
+    public void printDetails(String key) throws Exception {
+
         try {
-            demo.getKey();
+            String message = getDetails(key);
+            System.out.println(message);
+
         } catch (Exception e) {
-            System.out.println("Caught in main: " + e.getMessage());
+
+            // Исключение передаётся выше по цепочке вызовов.
+            throw e;
         }
+    }
+
+    private String getDetails(String key) throws Exception {
+
+        if (key.isEmpty()) {
+            throw new Exception("Key set to empty string");
+        }
+
+        return "data for " + key;
+    }
+
+    public static void main(String[] args) {
+        num7 example = new num7();
+        example.getKey();
     }
 }

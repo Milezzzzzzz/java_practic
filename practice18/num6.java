@@ -1,32 +1,39 @@
 package practice18;
 
+
 public class num6 {
 
-    public static class ThrowsDemo {
-        public void printMessage(String key) {
+    public void printMessage(String key) {
+
+        try {
             String message = getDetails(key);
             System.out.println(message);
-        }
 
-        public String getDetails(String key) {
-            if (key == null) {
-                throw new NullPointerException("null key in getDetails");
-            }
-            return "data for " + key;
+        } catch (NullPointerException e) {
+            System.out.println("Ошибка при получении данных: "
+                    + e.getMessage());
         }
     }
 
-    public static void main(String[] args) {
-        ThrowsDemo demo = new ThrowsDemo();
+    public String getDetails(String key) {
 
-        try {
-            demo.printMessage("myKey");   // корректное значение
-            demo.printMessage(null);      // null — исключение
-            demo.printMessage("after");   // эта строка не выполнится
-        } catch (NullPointerException e) {
-            System.out.println("Caught in main: " + e.getMessage());
+        if (key == null) {
+            throw new NullPointerException(
+                    "null key in getDetails"
+            );
         }
 
-        System.out.println("Program did not crash");
+        return "data for " + key;
+    }
+
+    public static void main(String[] args) {
+
+        num6 example = new num6();
+
+        // Правильный ключ
+        example.printMessage("Java");
+
+        // Проверка обработки исключения
+        example.printMessage(null);
     }
 }
